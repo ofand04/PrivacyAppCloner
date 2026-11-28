@@ -80,8 +80,8 @@ class AppController(context: Context) {
     var selectedId by mutableStateOf<String?>(null)
     var message by mutableStateOf<String?>(null)
     var logTick by mutableIntStateOf(0); private set
-    var fontScale by mutableFloatStateOf(uiPrefs.fontScale); private set
-    var uiScale by mutableFloatStateOf(uiPrefs.uiScale); private set
+    var currentFontScale by mutableFloatStateOf(uiPrefs.fontScale); private set
+    var currentUiScale by mutableFloatStateOf(uiPrefs.uiScale); private set
     var gate by mutableStateOf<GateUi?>(null); private set
     val busy = mutableStateMapOf<String, String>()
     val proxyTests = mutableStateMapOf<String, ProxyUiState>()
@@ -296,7 +296,7 @@ class AppController(context: Context) {
     private fun startNow(id: String) {
         val p = profile(id) ?: return
         scope.launch {
-            when (val r = manager.start(GuestLaunchConfig.fromProfile(p, fontScale, uiScale))) {
+            when (val r = manager.start(GuestLaunchConfig.fromProfile(p, currentFontScale, currentUiScale))) {
                 is StartResult.Started -> {
                     startingSince[id] = System.currentTimeMillis()
                     log(LogLevel.INFO, "Environment ${id.take(8)} launch requested in slot ${r.slot}.")
@@ -369,12 +369,12 @@ class AppController(context: Context) {
 
     fun setFontScale(value: Float) {
         uiPrefs.fontScale = value
-        fontScale = uiPrefs.fontScale
+        currentFontScale = uiPrefs.fontScale
     }
 
     fun setUiScale(value: Float) {
         uiPrefs.uiScale = value
-        uiScale = uiPrefs.uiScale
+        currentUiScale = uiPrefs.uiScale
     }
 
     fun saveDisplay(id: String, textZoomPercent: Int, viewport: ViewportPreset): String? {

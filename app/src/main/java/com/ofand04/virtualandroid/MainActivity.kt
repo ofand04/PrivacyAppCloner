@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         apps = AppsController(this) { level, text -> controller.logEvent(level, text) }
         controller.load()
         setContent {
-            AppTheme(fontScale = controller.fontScale, uiScale = controller.uiScale) {
+            AppTheme(fontScale = controller.currentFontScale, uiScale = controller.currentUiScale) {
                 AppRoot(controller, apps)
             }
         }

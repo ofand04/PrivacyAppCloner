@@ -103,7 +103,7 @@ abstract class GuestActivity : ComponentActivity() {
     private var networkReady by mutableStateOf(false)
     private var routeLabel by mutableStateOf("Applying network policy…")
     private var statusMessage by mutableStateOf<String?>(null)
-    private var progress by mutableIntStateOf(0)
+    private var pageProgress by mutableIntStateOf(0)
     private var canGoBack by mutableStateOf(false)
     private var canGoForward by mutableStateOf(false)
 
@@ -288,7 +288,7 @@ abstract class GuestActivity : ComponentActivity() {
 
         view.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(v: WebView, newProgress: Int) {
-                progress = newProgress
+                pageProgress = newProgress
             }
 
             override fun onGeolocationPermissionsShowPrompt(origin: String?, callback: android.webkit.GeolocationPermissions.Callback?) {
@@ -350,8 +350,8 @@ abstract class GuestActivity : ComponentActivity() {
             }
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding)) {
-                if (progress in 1..99) {
-                    LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth())
+                if (pageProgress in 1..99) {
+                    LinearProgressIndicator(progress = { pageProgress / 100f }, modifier = Modifier.fillMaxWidth())
                 }
                 statusMessage?.let {
                     Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(12.dp))

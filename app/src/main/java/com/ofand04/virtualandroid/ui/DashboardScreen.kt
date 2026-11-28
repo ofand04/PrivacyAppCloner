@@ -77,8 +77,8 @@ fun DashboardScreen(controller: AppController, onOpenSettings: (Destination) -> 
                     KeyValue("Environments", controller.environments.size.toString())
                     KeyValue("Running", "$running of 4 slots")
                     KeyValue("Isolation", "Separate process and WebView data per environment (same app, same Android user)")
-                    var font by remember { mutableFloatStateOf(controller.fontScale) }
-                    var size by remember { mutableFloatStateOf(controller.uiScale) }
+                    var font by remember { mutableFloatStateOf(controller.currentFontScale) }
+                    var size by remember { mutableFloatStateOf(controller.currentUiScale) }
                     Text("Text size ${(font * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium)
                     Slider(
                         value = font, onValueChange = { font = it }, onValueChangeFinished = { controller.setFontScale(font) },
