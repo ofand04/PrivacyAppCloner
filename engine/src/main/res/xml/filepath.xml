@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="internalPath" path="vbox_share/" />
+    <cache-path name="cachePath" path="vbox_share/" />
+</paths>
