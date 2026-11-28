@@ -91,7 +91,7 @@ dependencies {
 
     "fullImplementation"(project(":engine"))
 
-    debugImplementation("androidx.compose.ui:ui-tooling")
+    add("liteDebugImplementation", "androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
 }

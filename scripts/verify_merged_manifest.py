@@ -26,7 +26,13 @@ for comp in application:
     if comp.tag in ("activity", "service", "receiver", "provider", "activity-alias"):
         name = comp.attrib.get(ANDROID + "name", "")
         if comp.attrib.get(ANDROID + "exported") == "true" and not name.endswith(".MainActivity"):
-            exported.append(name)
+            trusted_profile_receiver = (
+                comp.tag == "receiver"
+                and name == "androidx.profileinstaller.ProfileInstallReceiver"
+                and comp.attrib.get(ANDROID + "permission") == "android.permission.DUMP"
+            )
+            if not trusted_profile_receiver:
+                exported.append(name)
 if exported:
     errors.append(f"exported components other than the launcher: {exported[:10]}")
 if application.attrib.get(ANDROID + "usesCleartextTraffic") != "false":
