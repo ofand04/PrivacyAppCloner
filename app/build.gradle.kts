@@ -77,6 +77,8 @@ kotlin {
     }
 }
 
+val liteDebugImplementation by configurations.creating
+
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
     implementation(composeBom)
@@ -91,7 +93,7 @@ dependencies {
 
     "fullImplementation"(project(":engine"))
 
-    add("liteDebugImplementation", "androidx.compose.ui:ui-tooling")
+    liteDebugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
 }
